@@ -1,0 +1,29 @@
+---
+- name: Instalar y configurar Nginx
+  hosts: all
+  become: true  # Esto es crucial, para ejecutar comandos como 'sudo'
+
+  tasks:
+    - name: Instalar el paquete Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Iniciar y habilitar el servicio Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Permitir tráfico HTTP en el firewall
+      ansible.posix.firewalld:
+        service: http
+        permanent: true
+        state: enabled
+      notify: Recargar Firewalld
+
+  handlers:
+    - name: Recargar Firewalld
+      ansible.builtin.service:
+        name: firewalld
+        state: reloaded

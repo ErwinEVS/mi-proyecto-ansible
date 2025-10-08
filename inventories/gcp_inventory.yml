@@ -1,0 +1,6 @@
+---
+all:
+  hosts:
+    rocky-server-01:
+      ansible_host: <IP_EXTERNA_DE_TU_VM>
+      ansible_user: ansible_user

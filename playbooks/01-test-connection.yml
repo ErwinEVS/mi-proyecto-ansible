@@ -1,0 +1,8 @@
+---
+- name: Probar conexión con los servidores
+  hosts: all
+  gather_facts: false
+
+  tasks:
+   - name: Ping a los servidores
+     ansible.builtin.ping:
